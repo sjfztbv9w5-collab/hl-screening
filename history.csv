@@ -58211,3 +58211,135 @@ run_ts,rank,name,dex,direction,score,long_score,short_score,price,ppo_pct,rsi,fu
 2026-12-04T16:54:08.860Z,114,xyz:GOOGL,xyz,LONG,0,0,0,288,-0.2495,48.69,0.00000625,1,
 2026-12-04T16:54:08.860Z,115,xyz:EUR,xyz,LONG,0,0,0,1.0846,0.0242,64.98,0.0000084615,1,
 2026-12-04T16:54:08.860Z,116,xyz:ZHIPU,xyz,LONG,0,0,0,46.419,0.4523,53.05,0.0003005251,0.8,Funding-Crowding gegen Long
+2026-12-04T23:49:57.305Z,1,io:SKHX,io,SHORT,-4,0,-4,940.04,-1.3223,35.01,-0.0000176133,1,
+2026-12-04T23:49:57.305Z,2,ARB,,SHORT,-3.6,0,-3.6,0.10441,-1.0018,25.40,0.0000105069,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,3,NEAR,,SHORT,-3.6,0,-3.6,2.9475,-2.0735,30.77,-0.0000336531,1.2,
+2026-12-04T23:49:57.305Z,4,HBAR,,SHORT,-3.6,0,-3.6,0.044107,-2.6615,30.65,-0.0000231963,1.2,
+2026-12-04T23:49:57.305Z,5,HYPE,,SHORT,-3.6,0,-3.6,61.715,-0.6813,43.86,0.0000423091,1.2,
+2026-12-04T23:49:57.305Z,6,MORPHO,,SHORT,-3.6,0,-3.6,1.4668,-0.9775,32.08,0.0000125,1.2,
+2026-12-04T23:49:57.305Z,7,WLFI,,SHORT,-3.6,0,-3.6,0.008335,-6.7614,17.20,-0.0000298524,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,8,ASTER,,SHORT,-3.6,0,-3.6,0.34255,-2.7886,17.26,-0.0000082879,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,9,MON,,SHORT,-3.6,0,-3.6,0.007499,-2.3582,32.49,-0.0001036868,1.2,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,10,MEGA,,SHORT,-3.6,0,-3.6,0.034241,-0.6635,31.13,0.0000125,1.2,
+2026-12-04T23:49:57.305Z,11,CC,,SHORT,-3.6,0,-3.6,0.065079,-1.5960,26.97,0.000004073,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,12,CASHCAT,,SHORT,-3.6,0,-3.6,0.043186,-4.1931,33.91,0.0000125,1.2,
+2026-12-04T23:49:57.305Z,13,XTEN,,SHORT,-3.6,0,-3.6,0.11747,-1.4408,35.54,0.0000163033,1.2,
+2026-12-04T23:49:57.305Z,14,xyz:HOOD,xyz,SHORT,-3.6,0,-3.6,68.133,-1.3945,30.48,0.0000021846,1.2,
+2026-12-04T23:49:57.305Z,15,xyz:INTC,xyz,SHORT,-3.6,0,-3.6,57.334,-1.2690,33.06,-0.0000015786,1.2,
+2026-12-04T23:49:57.305Z,16,xyz:RKLB,xyz,SHORT,-3.6,0,-3.6,55.192,-1.3354,32.34,0.00000625,1.2,
+2026-12-04T23:49:57.305Z,17,xyz:SOXS,xyz,LONG,3.6,3.6,0,48.512,2.7914,67.44,-0.0000310283,1.2,
+2026-12-04T23:49:57.305Z,18,io:NBIS,io,SHORT,-3.6,0,-3.6,99.063,-1.9877,34.15,-5.91e-8,1.2,
+2026-12-04T23:49:57.305Z,19,PENGU,,LONG,3,3,-1.8,0.003398,-3.2165,20.12,-0.0000270482,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,20,xyz:AMD,xyz,SHORT,-3,0,-3,444.08,-1.3938,36.69,0.00000625,1,
+2026-12-04T23:49:57.305Z,21,xyz:CRCL,xyz,SHORT,-3,1.8,-3,43.788,-1.1787,38.15,-0.0000050428,1.2,
+2026-12-04T23:49:57.305Z,22,xyz:SKHX,xyz,SHORT,-3,0,-3,942.1,-1.2976,34.36,-0.0003715368,1,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,23,xyz:USAR,xyz,SHORT,-3,0,-3,7.3211,-1.4953,35.82,0.0000185819,1,
+2026-12-04T23:49:57.305Z,24,xyz:LITE,xyz,SHORT,-3,0,-3,566.48,-0.8808,36.56,-0.0000122954,1,
+2026-12-04T23:49:57.305Z,25,xyz:MRVL,xyz,SHORT,-3,0,-3,148.5,-0.9400,35.98,0.00000625,1,
+2026-12-04T23:49:57.305Z,26,xyz:DRAM,xyz,SHORT,-3,0,-3,41.225,-0.7682,37.62,0.0000245179,1,
+2026-12-04T23:49:57.305Z,27,xyz:BE,xyz,SHORT,-3,0,-3,210.47,-1.0487,36.96,0.000012025,1,
+2026-12-04T23:49:57.305Z,28,xyz:MRNA,xyz,LONG,3,3,0,252.11,1.1807,58.99,0.00000625,1,
+2026-12-04T23:49:57.305Z,29,ETH,,SHORT,-2.4,0,-2.4,1426.1,-2.1003,24.13,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,30,ATOM,,SHORT,-2.4,0,-2.4,0.9424,-3.0262,18.64,-0.000024303,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,31,SOL,,SHORT,-2.4,0,-2.4,57.747,-3.6435,22.01,-0.0000377432,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,32,OP,,SHORT,-2.4,0,-2.4,0.06199,-2.2892,24.21,-0.0000135542,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,33,CRV,,SHORT,-2.4,0,-2.4,0.12895,-4.0352,21.49,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,34,LDO,,SHORT,-2.4,0,-2.4,0.18143,-3.6027,14.03,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,35,BCH,,SHORT,-2.4,0,-2.4,172.12,-3.0104,16.80,0.0000033489,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,36,APT,,SHORT,-2.4,0,-2.4,0.3135,-2.7040,20.10,-0.0000087472,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,37,AAVE,,SHORT,-2.4,0,-2.4,76.985,-2.9958,15.53,-0.0000344604,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,38,kSHIB,,SHORT,-2.4,0,-2.4,0.002941,-3.1171,14.70,-0.0000345239,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,39,UNI,,SHORT,-2.4,0,-2.4,3.7243,-3.7812,21.33,-0.0000250555,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,40,ZRO,,SHORT,-2.4,0,-2.4,0.68885,-5.7115,8.38,-0.0001141735,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,41,ADA,,SHORT,-2.4,0,-2.4,0.1209,-2.5837,18.21,-0.00000611,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,42,PENDLE,,SHORT,-2.4,0,-2.4,0.9526,-3.1797,16.93,0.0000099428,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,43,MEME,,SHORT,-2.4,0,-2.4,0.000331,-5.8235,23.69,-0.0006318703,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,44,FIL,,SHORT,-2.4,0,-2.4,0.39346,-4.4593,15.40,-0.0000297319,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,45,ENA,,SHORT,-2.4,0,-2.4,0.085079,-2.8547,23.45,-0.0000372773,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,46,PURR,,SHORT,-2.4,0,-2.4,0.058125,-3.9276,25.36,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,47,VVV,,SHORT,-2.4,-1.2,-2.4,21.825,-0.3040,45.61,0.0000710136,1.2,Funding-Crowding gegen Long
+2026-12-04T23:49:57.305Z,48,BERA,,SHORT,-2.4,0,-2.4,0.05995,-3.2359,17.05,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,49,PUMP,,SHORT,-2.4,0,-2.4,0.002186,-3.4174,17.80,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,50,XPL,,SHORT,-2.4,0,-2.4,0.030253,-4.8570,10.15,-0.0000619213,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,51,ZEC,,LONG,2.4,2.4,-1.2,913.56,1.6824,50.96,0.0000272982,1.2,
+2026-12-04T23:49:57.305Z,52,XMR,,SHORT,-2.4,0,-2.4,281.91,-4.6811,19.96,0.0000455301,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,53,PONS,,SHORT,-2.4,0,-2.4,0.079069,-5.5744,16.85,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,54,xyz:TSLA,xyz,SHORT,-2.4,0,-2.4,406.75,-0.6955,35.07,0.00000625,1.2,
+2026-12-04T23:49:57.305Z,55,xyz:GOLD,xyz,LONG,2.4,2.4,0,3783.4,0.6872,65.76,-0.0000443305,1.2,
+2026-12-04T23:49:57.305Z,56,xyz:PLTR,xyz,SHORT,-2.4,0,-2.4,176.25,-0.4239,38.26,-0.0000126209,1.2,
+2026-12-04T23:49:57.305Z,57,xyz:META,xyz,SHORT,-2.4,0,-2.4,620.6,-0.1897,40.92,-0.0000052559,1.2,
+2026-12-04T23:49:57.305Z,58,xyz:PLATINUM,xyz,LONG,2.4,2.4,1.2,1365.9,0.5645,54.94,-0.0002429052,1.2,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,59,PAXG,,LONG,2,2,0,3753.5,0.5895,63.33,0.0000125,1,
+2026-12-04T23:49:57.305Z,60,xyz:NVDA,xyz,SHORT,-2,0,-2,134.19,-2.2321,24.32,0.0000101276,1,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,61,xyz:ORCL,xyz,SHORT,-2,0,-2,96.655,-2.2725,18.96,0.00000625,1,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,62,xyz:SNDK,xyz,LONG,2,2,-1,98.6,1.0780,47.65,0.00000625,1,
+2026-12-04T23:49:57.305Z,63,xyz:SMSN,xyz,SHORT,-2,0,-2,142.59,-0.9756,34.19,-0.0005196735,1,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,64,xyz:SOFTBANK,xyz,SHORT,-2,0,-2,18.43,-2.2257,33.14,-0.0011599485,1,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,65,xyz:ARM,xyz,SHORT,-2,0,-2,158.14,-2.2181,28.81,-0.0000338731,1,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,66,BTC,,LONG,1.8,1.8,-0.6,45470,-3.3429,18.18,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,67,AVAX,,LONG,1.8,1.8,-0.6,5.4297,-2.4301,21.16,-0.0000330329,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,68,BNB,,LONG,1.8,1.8,-0.6,429.9,-3.6093,13.90,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,69,APE,,LONG,1.8,1.8,-1.8,0.03772,-6.9388,17.39,-0.000031938,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,70,LTC,,LONG,1.8,1.8,-0.6,33.735,-3.1589,10.69,-0.0000170862,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,71,XRP,,LONG,1.8,1.8,-0.6,0.73423,-3.7143,17.81,-0.0000237342,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,72,TRX,,LONG,1.8,1.8,0.6,0.26556,-1.3928,19.86,-0.0000726481,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,73,TIA,,LONG,1.8,1.8,-0.6,0.23342,-5.0714,13.25,-0.0000354134,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,74,FET,,LONG,1.8,1.8,0.6,0.095516,-3.7598,16.32,-0.0002039152,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,75,MNT,,LONG,1.8,1.8,-0.6,0.25985,-5.4012,11.93,-4.388e-7,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,76,POL,,LONG,1.8,1.8,-1.8,0.060754,-2.4633,19.39,-1.525e-7,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,77,XLM,,LONG,1.8,1.8,0.6,0.10358,-2.2744,26.20,-0.0000777367,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,78,SKY,,LONG,1.8,1.8,-0.6,0.039732,-4.2703,19.96,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,79,DASH,,LONG,1.8,1.8,-1.8,27.9881,-2.4684,18.34,-0.0000084416,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,80,USELESS,,LONG,1.8,1.8,-1.8,0.06877,-4.5445,24.37,0.0000125,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,81,xyz:COIN,xyz,LONG,1.8,1.8,-0.6,89.375,-2.3074,26.80,0.00000625,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,82,xyz:MU,xyz,LONG,1.8,1.8,-1.8,713.47,-0.6638,40.50,0.00000625,1.2,
+2026-12-04T23:49:57.305Z,83,xyz:TSM,xyz,LONG,1.8,1.8,-0.6,353.17,-0.9894,29.19,0.00000625,1.2,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,84,xyz:CL,xyz,LONG,1.8,1.8,-0.6,82.93,-0.5155,43.12,-0.00000923,1.2,
+2026-12-04T23:49:57.305Z,85,xyz:CRWV,xyz,SHORT,-1.6,0,-1.6,46.956,-2.7358,26.59,-0.0000194032,0.8,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,86,xyz:PALLADIUM,xyz,LONG,1.6,1.6,0.8,963.5,0.5399,52.06,-0.0002512071,0.8,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,87,xyz:SHAZ,xyz,SHORT,-1.6,0,-1.6,22.314,-3.6884,27.78,-0.0000122146,0.8,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,88,xyz:AMZN,xyz,LONG,1.5,1.5,0.5,252.88,-0.4331,38.66,0.00000625,1,
+2026-12-04T23:49:57.305Z,89,xyz:LLY,xyz,SHORT,-1.5,-0.5,-1.5,1425.8,0.4233,59.58,0.0000190848,1,
+2026-12-04T23:49:57.305Z,90,DOGE,,SHORT,-1.2,0,-1.2,0.046831,-2.9783,15.31,-0.0000756418,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,91,INJ,,SHORT,-1.2,0,-1.2,5.16591,-2.7306,20.43,-0.0000737577,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,92,SUI,,SHORT,-1.2,0,-1.2,0.55381,-2.8281,24.39,-0.0001224742,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,93,kPEPE,,SHORT,-1.2,0,-1.2,0.002772,-3.0221,18.32,-0.0001584135,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,94,LINK,,SHORT,-1.2,0,-1.2,7.5338,-2.5698,20.52,-0.0000682738,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,95,WLD,,SHORT,-1.2,0,-1.2,0.18967,-3.7386,15.86,-0.0001501938,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,96,SEI,,SHORT,-1.2,0,-1.2,0.028647,-3.0421,19.70,-0.000122511,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,97,DOT,,SHORT,-1.2,0,-1.2,0.50458,-4.2191,19.12,-0.0000521688,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,98,PYTH,,SHORT,-1.2,0,-1.2,0.037548,-3.8005,17.44,-0.0000530205,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,99,kBONK,,SHORT,-1.2,0,-1.2,0.001695,-3.2319,17.72,-0.000052663,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,100,JUP,,SHORT,-1.2,0,-1.2,0.19547,-2.9277,18.45,-0.0001406192,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,101,WIF,,SHORT,-1.2,0,-1.2,0.11604,-2.0597,21.98,-0.0001144762,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,102,ONDO,,SHORT,-1.2,0,-1.2,0.22572,-3.1176,19.50,-0.0000531432,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,103,TAO,,SHORT,-1.2,0,-1.2,143.158,-3.5178,15.71,-0.0001871255,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,104,ETHFI,,SHORT,-1.2,0,-1.2,0.3595,-4.1831,20.76,-0.0000813514,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,105,RENDER,,SHORT,-1.2,0,-1.2,1.0316,-3.2972,14.27,-0.0001056606,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,106,GRASS,,SHORT,-1.2,0,-1.2,0.24546,-5.3426,15.41,-0.0000897877,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,107,ALGO,,LONG,1.2,1.2,0,0.10325,0.2600,59.95,0.0000125,1.2,
+2026-12-04T23:49:57.305Z,108,FARTCOIN,,SHORT,-1.2,0,-1.2,0.05767,-5.7869,13.36,-0.0002920131,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,109,SPX,,SHORT,-1.2,0,-1.2,0.22135,-3.2681,17.66,-0.0000715506,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,110,TRUMP,,SHORT,-1.2,0,-1.2,0.69057,-2.7388,20.96,-0.0000604856,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,111,ICP,,SHORT,-1.2,0,-1.2,1.5098,-4.1383,14.14,-0.0000882884,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,112,AERO,,SHORT,-1.2,0,-1.2,0.31156,-3.2269,18.37,-0.0002148794,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,113,LIT,,SHORT,-1.2,0,-1.2,2.009,-4.3348,21.34,-0.0001944544,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,114,CHIP,,SHORT,-1.2,0,-1.2,0.020265,-5.0757,18.73,-0.0000512791,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,115,GRAM,,SHORT,-1.2,0,-1.2,0.684,-4.4184,13.13,-0.0001340222,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,116,xyz:GOOGL,xyz,SHORT,-1.2,0,-1.2,282.64,-0.4821,34.15,-0.0000099649,1.2,
+2026-12-04T23:49:57.305Z,117,xyz:MSTR,xyz,SHORT,-1.2,0,-1.2,63.002,-3.7553,26.30,-0.0001104371,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,118,xyz:EWY,xyz,SHORT,-1.2,0,-1.2,143.53,-0.8934,29.81,-0.0001408008,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,119,xyz:BRENTOIL,xyz,SHORT,-1.2,0,-1.2,91.393,-0.4666,44.94,0.00000625,1.2,
+2026-12-04T23:49:57.305Z,120,xyz:AAPL,xyz,SHORT,-1,0,-1,345.72,-0.1009,42.79,0.00000625,1,
+2026-12-04T23:49:57.305Z,121,xyz:MSFT,xyz,SHORT,-1,0,-1,447.89,-0.9646,22.87,-0.0000036484,1,"RSI<30 überverkauft, Bounce-Risiko"
+2026-12-04T23:49:57.305Z,122,xyz:EUR,xyz,SHORT,-1,0,-1,1.0822,0.0167,46.79,0,1,
+2026-12-04T23:49:57.305Z,123,xyz:JP225,xyz,SHORT,-0.8,0,-0.8,60010,-0.4014,39.78,-0.0000989344,0.8,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,124,xyz:KIOXIA,xyz,SHORT,0.8,0,0.8,65.893,0.4601,45.19,-0.0004246485,0.8,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,125,xyz:SILVER,xyz,LONG,0.5,0.5,-0.5,46.153,0.8188,61.24,-0.0000968239,1,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,126,STRK,,LONG,0,0,0,0.03159,-0.9811,45.53,-0.0000835567,1.2,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,127,xyz:XYZ100,xyz,LONG,0,0,0,26703,-0.4753,32.89,-0.0001049725,1,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,128,xyz:JPY,xyz,LONG,0,0,0,160.6,-0.0277,46.53,0,0.8,
+2026-12-04T23:49:57.305Z,129,xyz:BABA,xyz,LONG,0,0,0,84.523,-0.6354,29.48,-0.0000672383,1.2,"RSI<30 überverkauft, Bounce-Risiko | Funding-Crowding gegen Short (bereits überfüllt)"
+2026-12-04T23:49:57.305Z,130,xyz:COPPER,xyz,LONG,0,0,0,5.6139,0.0995,46.42,-0.0002860396,1.2,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,131,xyz:NATGAS,xyz,LONG,0,0,0,3.5263,-0.6226,34.89,-0.0000865655,0.8,Funding-Crowding gegen Short (bereits überfüllt)
+2026-12-04T23:49:57.305Z,132,xyz:CXMT,xyz,LONG,0,0,0,5.895,-0.0082,44.71,-0.0002523618,0.8,Funding-Crowding gegen Short (bereits überfüllt)
