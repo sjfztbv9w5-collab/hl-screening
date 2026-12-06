@@ -11,14 +11,20 @@ const HOURS_BACK = 24 * 7;
 const CONCURRENCY = 5;
 
 // ---------- API ----------
+// Hyperliquid drosselt pro IP (HTTP 429, 1200 Gewichtspunkte/Minute). Ohne Wiederholung fehlen dann vor allem
+// die zuletzt abgefragten HIP-3-Assets (Aktien, Rohstoffe) – deshalb bei 429/5xx warten und erneut versuchen.
+const RETRY_WAITS_MS = [2000, 5000, 10000, 20000, 30000];
 async function post(body) {
-  const res = await fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  return res.json();
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (res.ok) return res.json();
+    if (!(res.status === 429 || res.status >= 500) || attempt >= RETRY_WAITS_MS.length) throw new Error("HTTP " + res.status);
+    await new Promise(r => setTimeout(r, RETRY_WAITS_MS[attempt] * (1 + Math.random() * 0.3)));
+  }
 }
 
 // Alle Perp-DEXs: Haupt-DEX (Krypto) + HIP-3-DEXs (Aktien, Rohstoffe, Indizes, FX …).
