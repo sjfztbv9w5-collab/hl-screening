@@ -42,6 +42,42 @@ function techDaily(histFile, untilMs) {
   return out;
 }
 
+// Assets, die in den letzten 7 Tagen in mindestens einem Lauf liquide genug waren (aus history.csv).
+// Am Wochenende fällt das 24h-Volumen vieler Aktien unter die Screener-Schwelle; ohne diese Ergänzung
+// würden sie im Transfermarkt fehlen, nur weil er Samstagnacht/Sonntag eingefroren wird.
+function recentUniverse(histFile, untilMs) {
+  const from = untilMs - 7 * 86400000, seen = new Map();
+  const lines = fs.readFileSync(histFile, 'utf8').split('\n');
+  for (let i = lines.length - 1; i > 0; i--) {
+    const c = lines[i].split(',', 4);
+    if (c.length < 4) continue;
+    const t = Date.parse(c[0]);
+    if (t < from) break;
+    if (t <= untilMs && !seen.has(c[2])) seen.set(c[2], c[3] || '');
+  }
+  return seen;
+}
+
+// Fehlende Assets der Woche mit aktuellem Open Interest ergänzen (delistete werden übersprungen)
+async function weeklyExtras(scanRaw, histFile, now) {
+  const have = new Set(scanRaw.map(a => a.name));
+  const want = [...recentUniverse(histFile, now)].filter(([n]) => !have.has(n));
+  const byDex = new Map();
+  want.forEach(([n, d]) => { if (!byDex.has(d)) byDex.set(d, new Set()); byDex.get(d).add(n); });
+  const extras = [];
+  for (const [dex, names] of byDex) {
+    try {
+      const [meta, ctxs] = await post({ type: 'metaAndAssetCtxs', ...(dex ? { dex } : {}) });
+      meta.universe.forEach((u, i) => {
+        if (u.isDelisted || !names.has(u.name) || !ctxs[i]) return;
+        const px = parseFloat(ctxs[i].markPx), oi = parseFloat(ctxs[i].openInterest) * px;
+        if (isFinite(oi)) extras.push({ name: u.name, dex, oi });
+      });
+    } catch (e) { console.warn(`Signal-Liga: Open Interest für DEX "${dex}" nicht ladbar:`, e.message || e); }
+  }
+  return extras;
+}
+
 async function fetchCandles(names, startTime, endTime) {
   const res = {};
   // Tempo unter dem API-Limit halten: Gewicht je Abfrage 20 + 1 je 60 Kerzen, 1200 pro Minute
@@ -126,9 +162,11 @@ async function updateGame(out, scan, histFile, now = Date.now()) {
     .filter(x => x.snap && now >= x.snap.end && (!x.old || incomplete(x.old)));
   if (needSnap || needForm || toSettle.length) {
     const formSt = [4, 3, 2, 1].map(k => G.shiftSpieltag(st.active, -k));
+    const extras = needSnap ? await weeklyExtras(scan.raw, histFile, now) : [];
+    if (extras.length) console.log(`Signal-Liga: ${extras.length} Assets aus der laufenden Woche ergänzt (aktuell unter der 24h-Volumenschwelle).`);
     const oldest = { start: Math.min(formSt[0].start, ...toSettle.map(x => x.snap.start)) };
     const names = [...new Set([
-      ...(needSnap ? scan.raw.map(a => a.name) : []),
+      ...(needSnap ? [...scan.raw, ...extras].map(a => a.name) : []),
       ...(needForm ? openNames(snap.listings, snap) : []),
       ...toSettle.flatMap(x => openNames(x.snap.listings, x.old))
     ])];
@@ -156,7 +194,8 @@ async function updateGame(out, scan, histFile, now = Date.now()) {
 
     if (needSnap) {
       const daily = techDaily(histFile, now);
-      const listings = buildListings(scan.raw, daily, now);
+      const pool = [...scan.raw, ...extras.filter(a => candles[a.name]).map(a => ({ ...a, candles: candles[a.name] }))];
+      const listings = buildListings(pool, daily, now);
       fillForm(listings, candles, formSt);
       const algo = G.bestTeam(listings.map(l => ({ id: l.id, cat: l.cat, mw: l.mw,
         value: l.score === null ? null : Math.round(l.score * 100) })));
