@@ -42,15 +42,15 @@ function techDaily(histFile, untilMs) {
   return out;
 }
 
-async function fetchCandles(names, startTime, endTime) {
+async function fetchCandles(names, startTime, endTime, interval = '1h') {
   const res = {};
   // Tempo unter dem API-Limit halten: Gewicht je Abfrage 20 + 1 je 60 Kerzen, 1200 pro Minute
-  const weight = 20 + Math.ceil((endTime - startTime) / 3600000 / 60);
+  const weight = 20 + Math.ceil((endTime - startTime) / (interval === '1d' ? 86400000 : 3600000) / 60);
   const pause = 5 * weight / 1200 * 60000;
   for (let i = 0; i < names.length; i += 5) {
     const batch = names.slice(i, i + 5);
     const got = await Promise.allSettled(batch.map(coin =>
-      post({ type: 'candleSnapshot', req: { coin, interval: '1h', startTime, endTime } })));
+      post({ type: 'candleSnapshot', req: { coin, interval, startTime, endTime } })));
     got.forEach((g, j) => { if (g.status === 'fulfilled' && Array.isArray(g.value)) res[batch[j]] = g.value; });
     if (i + 5 < names.length) await new Promise(r => setTimeout(r, pause));
   }
@@ -107,6 +107,35 @@ function buildListings(raw, daily, freezeAt) {
     }));
   });
   return listings;
+}
+
+// Liquidationsrisiko: Tagesvola und Maximalhebel je Listing. Im Transferfenster (Sa 20:00 – Mo 12:00) einmal je
+// neuer Tageskerze (UTC) aktualisiert, ab Mo 12:00 eingefroren. Fehlt der Stand ganz, wird er auch später erstellt.
+async function updateRisk(snap, scan, phase, now) {
+  const day = new Date(now).toISOString().slice(0, 10);
+  const fresh = !snap.risk || (phase === 'pause' && snap.risk.day !== day);
+  if (!fresh && !snap.risk.failed.length) return false;
+  const names = fresh ? openNames(snap.listings) : snap.risk.failed;
+  const candles = await fetchCandles(names, now - (G.GAME.RISK_VOL_DAYS + 2) * 86400000, now, '1d');
+  const maxLev = Object.fromEntries(scan.raw.map(a => [a.name, a.maxLeverage]));
+  // Listings, die der Scan gerade nicht enthält (unter der Liquiditätsschwelle): Maximalhebel direkt abfragen
+  const noLev = snap.listings.filter(l => names.includes(l.name) && !maxLev[l.name] && !l.maxLev);
+  for (const dex of new Set(noLev.map(l => l.dex))) {
+    try { (await post({ type: 'meta', ...(dex ? { dex } : {}) })).universe.forEach(u => { maxLev[u.name] = u.maxLeverage; }); }
+    catch (e) { console.warn(`Signal-Liga: Maximalhebel für ${dex || 'Haupt-DEX'} nicht geladen`); }
+  }
+  const open = new Set(names);
+  snap.listings.forEach(l => {
+    if (!open.has(l.name)) return;
+    if (maxLev[l.name]) l.maxLev = maxLev[l.name];
+    if (candles[l.name]) {
+      const v = G.dailyVol(candles[l.name], now);
+      l.vol = v === null ? null : Math.round(v * 1e5) / 1e5;
+    }
+  });
+  const levOf = Object.fromEntries(snap.listings.map(l => [l.name, l.maxLev]));
+  snap.risk = { asOf: now, day: fresh ? day : snap.risk.day, failed: names.filter(n => !candles[n] || !levOf[n]) };
+  return true;
 }
 
 async function updateGame(out, scan, histFile, now = Date.now()) {
@@ -199,7 +228,15 @@ async function updateGame(out, scan, histFile, now = Date.now()) {
     writeJson(path.join(dir, 'live.json'), { id: st.active.id, asOf: now, points });
   }
 
-  // 3) Übersicht
+  // 3) Liquidationsrisiko; ein Fehler hier darf Einstieg, Punkte und Übersicht nicht blockieren
+  try {
+    if (snap && await updateRisk(snap, scan, st.phase, now)) {
+      writeJson(file(st.active.id), snap);
+      console.log(`Signal-Liga: Liquidationsrisiko ${st.active.id} aktualisiert (${snap.risk.failed.length} Assets offen).`);
+    }
+  } catch (e) { console.error('Signal-Liga: Liquidationsrisiko übersprungen:', e); }
+
+  // 4) Übersicht
   const ids = new Set(index.spieltage);
   fs.readdirSync(dir).forEach(f => { const m = f.match(/^(\d{4}-W\d{2})\.json$/); if (m) ids.add(m[1]); });
   writeJson(path.join(dir, 'index.json'), {
@@ -209,4 +246,4 @@ async function updateGame(out, scan, histFile, now = Date.now()) {
   });
 }
 
-module.exports = { updateGame, techDaily, buildListings };
+module.exports = { updateGame, updateRisk, techDaily, buildListings };

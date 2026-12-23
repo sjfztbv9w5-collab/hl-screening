@@ -41,6 +41,12 @@ function chips(el, values, key) {
     `<button class="chip ${state[key] === v ? 'on' : ''}" onclick="state['${key}']='${v}';render()">${l}</button>`).join('');
 }
 const wk = l => (week && week.points[l.id] !== undefined ? week.points[l.id] : null);
+const risk = (l, days) => G.riskSigma(l, days);
+function riskCell(l, days) {
+  const s = risk(l, days), pct = (G.liqRatio(l.maxLev, l.dir) - 1) * 100;
+  const t = s === null ? 'keine Daten' : `Liquidation bei ${pct > 0 ? '+' : '−'}${UI.nf(Math.abs(pct), 1)} %, Abstand ${UI.nf(s, 1)}σ`;
+  return `<span class="c risk" title="${t}">${G.riskMark(s)}</span>`;
+}
 // Spalten: Schlüssel, Titel, CSS-Klasse, Sortierwert, Standardrichtung absteigend?
 const COLS = [
   ['label', 'Listing', '', l => l.label.toLowerCase(), false],
@@ -48,7 +54,9 @@ const COLS = [
   ['avg', 'Ø/Woche', 'r', l => l.avg, true],
   ['week', 'Woche', 'r', wk, true],
   ['form', 'Form', 'formcol', l => (l.form || []).filter(v => v !== null).slice(-1)[0] ?? null, true],
-  ['tech', 'Tech', 'c', l => -TECH_ORDER[l.tech], true]
+  ['tech', 'Tech', 'c', l => -TECH_ORDER[l.tech], true],
+  ['r1w', '1W', 'c', l => risk(l, G.GAME.RISK_WEEK_DAYS), false],     // zuerst antippen: höchstes Risiko oben
+  ['r30', '30T', 'c', l => risk(l, G.GAME.RISK_MONTH_DAYS), false]
 ];
 function sortBy(k) {
   const col = COLS.find(c => c[0] === k);
@@ -89,6 +97,8 @@ function render() {
       <span class="r ${UI.ptsClass(wk(l))}"><b>${UI.pts(wk(l))}</b></span>
       <span class="formcol">${UI.formBars(l.form)}</span>
       <span class="c" title="${G.TECH[l.tech]}">${l.tech}</span>
+      ${riskCell(l, G.GAME.RISK_WEEK_DAYS)}
+      ${riskCell(l, G.GAME.RISK_MONTH_DAYS)}
       <button class="add ${on ? 'on' : ''}" ${locked ? 'disabled' : ''} aria-label="${on ? 'Aus dem Team entfernen' : 'Ins Team holen'}" onclick="toggle('${l.id}')">${on ? '✓' : '+'}</button>
     </div>`;
   }).join('') : '<div class="empty-msg">Keine Treffer.</div>';
@@ -121,6 +131,8 @@ document.getElementById('q').oninput = e => { state.q = e.target.value; render()
   team = UI.loadTeam(snap.id);
   document.getElementById('foot').innerHTML =
     `Eingefroren ${UI.when(snap.frozenAt)}${snap.late ? ' (nachträglich erstellt)' : ''} · Ø/Woche = Durchschnitt der Scores der letzten 4 Spieltage (${snap.formIds.map(x => 'KW ' + x.slice(-2)).join(', ')}), Form = diese 4 Scores einzeln · ` +
+    `♒️ = Liquidation bei 3x Hebel liegt im Kursrauschen, ♒️♒️ = tief darin, leer = außerhalb, – = keine Daten; 1W = Mo 12:00 bis Sa 20:00, 30T = 30 Tage` +
+    (snap.risk ? ` (Stand ${UI.when(snap.risk.asOf)})` : ' (noch nicht berechnet)') + ' · ' +
     `Technik ist eine unabhängige Einschätzung der Signale, keine Punkteprognose · Deine Aufstellung wird nur auf diesem Gerät gespeichert.` +
     (locked ? ' · Spieltag läuft: Transfers gesperrt.' : '') +
     ' · Spaltenköpfe antippen zum Sortieren (erneut antippen dreht die Richtung).';

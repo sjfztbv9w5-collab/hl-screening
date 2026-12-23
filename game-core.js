@@ -12,6 +12,12 @@ const GAME = {
   TECH_SHARE: 0.7,      // … und an ≥ 70 % der Tage in diese Richtung
   TECH_SOLID: 0.2,      // *️⃣: Ø 14 Tage ≥ +0,2 …
   TECH_MAX_FLIPS: 4,    // … mit höchstens 4 Richtungswechseln
+  // Liquidationsrisiko ♒️: isolierte Position mit 3x Hebel ohne Stop-Loss
+  RISK_LEVERAGE: 3,
+  RISK_VOL_DAYS: 30,         // Vola aus den letzten 30 abgeschlossenen Tageskerzen …
+  RISK_MIN_RETURNS: 14,      // … mindestens 14 Tagesrenditen, sonst „–“
+  RISK_WEEK_DAYS: 128 / 24,  // 1W = Haltedauer eines Spieltags (Mo 12:00 – Sa 20:00)
+  RISK_MONTH_DAYS: 30,
   DATA_URL: 'https://raw.githubusercontent.com/sjfztbv9w5-collab/hl-screening/data/game/'
 };
 
@@ -143,6 +149,31 @@ function techFor(daily, dir) {
   return classifyTech(dir === 'S' ? daily.map(v => -v) : daily);
 }
 
+// ---------- Liquidationsrisiko ----------
+// Tagesvolatilität (Log-Renditen, ohne Drift) aus abgeschlossenen Tageskerzen; null bei zu kurzer Historie
+function dailyVol(candles, now) {
+  const closes = candles.filter(c => c.t + 86400000 <= now).sort((a, b) => a.t - b.t)
+    .map(c => parseFloat(c.c)).filter(p => p > 0).slice(-(GAME.RISK_VOL_DAYS + 1));
+  if (closes.length - 1 < GAME.RISK_MIN_RETURNS) return null;
+  let s = 0;
+  for (let i = 1; i < closes.length; i++) s += Math.log(closes[i] / closes[i - 1]) ** 2;
+  return Math.sqrt(s / (closes.length - 1));
+}
+// Liquidationskurs relativ zum Einstieg (isoliert). Maintenance Margin = halbe Anfangsmargin beim Maximalhebel.
+function liqRatio(maxLev, dir) {
+  const lev = Math.min(GAME.RISK_LEVERAGE, maxLev), mm = 1 / (2 * maxLev);
+  return dir === 'S' ? (1 + 1 / lev) / (1 + mm) : (1 - 1 / lev) / (1 - mm);
+}
+// Abstand zur Liquidation in σ über die Haltedauer; null, wenn Daten fehlen
+function riskSigma(l, days) {
+  if (!(l.vol > 0) || !(l.maxLev > 0)) return null;
+  return Math.abs(Math.log(liqRatio(l.maxLev, l.dir))) / (l.vol * Math.sqrt(days));
+}
+// Unter 1σ: ♒️♒️, 1 bis 2σ: ♒️, ab 2σ: leer, ohne Daten: –
+function riskMark(sigma) {
+  return sigma === null ? '–' : sigma < 1 ? '♒️♒️' : sigma < 2 ? '♒️' : '';
+}
+
 function parseFormation(f) { return f.split('-').map(Number); }
 function formationOf(counts) { return counts.join('-'); }
 
@@ -237,6 +268,6 @@ function validateTeam(picks, listings) {
 const GameCore = {
   GAME, TECH, TECH_REVERSE, categoryOf, baseName, berlinParts, berlinToUtc, berlinDayKey, isoWeek,
   spieltagFromMonday, shiftSpieltag, gameState, computeMarketValues, avgDailyVolume, priceAt, pointsFor,
-  classifyTech, techFor, bestTeam, teamPoints, validateTeam, parseFormation, round05
+  classifyTech, techFor, dailyVol, liqRatio, riskSigma, riskMark, bestTeam, teamPoints, validateTeam, parseFormation, round05
 };
 if (typeof module !== 'undefined') module.exports = GameCore;

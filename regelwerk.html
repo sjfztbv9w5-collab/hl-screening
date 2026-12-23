@@ -40,11 +40,20 @@
       <li>❔ wechselhaft: alles andere</li>
     </ul>
     <p>▼ Short-Listings werden mit dem gespiegelten Score bewertet: Long ⛔️ ⇔ Short ✅ und Long ✅ ⇔ Short ⛔️. Ein Long *️⃣ ist als Short ❔; ein wechselhaftes Asset kann auf beiden Seiten ❔ sein.</p></div></div>
-  <div class="rule"><span class="n">7</span><div><b>Gegner</b>
+  <div class="rule"><span class="n">7</span><div><b>Liquidationsrisiko ♒️</b>
+    <p>Liegt die Liquidation im normalen Kursrauschen? Angenommen wird eine isolierte Position mit 3x Hebel ohne Stop-Loss. Reine Warnung: fließt weder in die Punkte noch in Technik oder Score ein und sagt nichts über die Richtung.</p>
+    <ul>
+      <li>leer: Liquidation mindestens 2σ entfernt</li>
+      <li>♒️ im Rauschen: 1 bis 2σ entfernt (Modellrisiko grob 5–30 %)</li>
+      <li>♒️♒️ tief im Rauschen: weniger als 1σ entfernt (über ca. 30 %)</li>
+      <li>–: zu wenig Kursdaten (unter 14 Tagesrenditen)</li>
+    </ul>
+    <p><b>1W</b> = Haltedauer eines Spieltags (Mo 12:00 – Sa 20:00), <b>30T</b> = 30 Tage. σ = Tagesvolatilität der letzten 30 Tageskerzen × √Tage. Die Schwelle hängt vom Maximalhebel des Assets ab und liegt bei Shorts näher als bei Longs. Im Transferfenster wird die Vola mit jeder neuen Tageskerze aktualisiert (letztmals in der Nacht auf Montag), ab Mo 12:00 ist sie fest. Funding und Kurssprünge sind nicht enthalten, das echte Risiko kann höher sein.</p></div></div>
+  <div class="rule"><span class="n">8</span><div><b>Gegner</b>
     <p>Algo-FC: bestes Team unter Budget und Formation nach dem letzten Tages-Score (Long wie Short). Passiv-FC: die 10 teuersten ▲ Long-Listings. So siehst du, ob deine Auswahl mehr bringt als das Tool allein.</p></div></div>
-  <div class="rule"><span class="n">8</span><div><b>Team der Woche</b>
+  <div class="rule"><span class="n">9</span><div><b>Team der Woche</b>
     <p>Nach jeder Abrechnung wird rückblickend die bestmögliche Aufstellung berechnet – gleiche Regeln, 500 $, alle Formationen. Effizienz = deine Punkte ÷ Punkte des Teams der Woche.</p></div></div>
-  <div class="rule"><span class="n">9</span><div><b>Daten &amp; Speicherung</b>
+  <div class="rule"><span class="n">10</span><div><b>Daten &amp; Speicherung</b>
     <p>Transfermarkt, Einstiegskurse, Live-Punkte und Abrechnung berechnet der stündliche Screener-Lauf und legt sie im Daten-Branch ab. Kurse stammen immer aus der 1h-Kerze zum exakten Zeitpunkt – ein verspäteter Lauf ändert nichts. Deine Aufstellungen werden nur in diesem Browser gespeichert.</p></div></div>
 </main>
 <script src="game-core.js"></script>
